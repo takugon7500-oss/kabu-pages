@@ -2,7 +2,7 @@
 import os, re, shutil, subprocess, datetime
 here = os.path.dirname(os.path.abspath(__file__)); os.chdir(here)
 H = os.path.expanduser('~')
-SRC = [('report', '株レポート', f'{H}/stock_scan/web/index.html'), ('news', '株ニュース', f'{H}/stock_news/web/news/index.html'),
+SRC = [('holdings', '保有銘柄', f'{H}/my_stocks/report.html'), ('report', '株レポート', f'{H}/stock_scan/web/index.html'), ('news', '株ニュース', f'{H}/stock_news/web/news/index.html'),
        ('flash', '株ニュース速報', f'{H}/stock_news/web/index.html'), ('sim', '運用シミュレーション', f'{H}/stock_sim/web/index.html')]
 NOINDEX = '<meta name="robots" content="noindex,nofollow">'
 for d, t, src in SRC:
@@ -12,7 +12,8 @@ for d, t, src in SRC:
     if '<meta name="apple-mobile-web-app-title"' not in s: s = s.replace('<head>', f'<head><meta name="apple-mobile-web-app-title" content="{t}"><meta name="apple-mobile-web-app-capable" content="yes">', 1)
     os.makedirs(d, exist_ok=True); open(f'{d}/index.html', 'w', encoding='utf-8').write(s)
 now = datetime.datetime.now().strftime('%Y/%m/%d %H:%M')
-META = {'report': ('📊', '株レポート', 'ファンダ・テクニカル注目銘柄とおすすめ3銘柄', '#ff6b6b,#ee5a9a'),
+META = {'holdings': ('💼', '保有銘柄', '保有株の大引け株価・損益・テクニカル・同業比較', '#f59f00,#e8590c'),
+        'report': ('📊', '株レポート', 'ファンダ・テクニカル注目銘柄とおすすめ3銘柄', '#ff6b6b,#ee5a9a'),
         'news': ('📰', '株ニュース', '銘柄別ニュースと比較チャート', '#4dabf7,#5c7cfa'),
         'flash': ('⚡', 'ニュース速報', '平日5回更新の最新ヘッドライン', '#ffa94d,#ff8a3d'),
         'sim': ('💹', '運用シミュレーション', '仮想100万円の運用成績', '#38d9a9,#12b886')}
